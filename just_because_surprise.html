@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d12">
+<title>JUST BECAUSE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+:root{--bg:#120b10;--panel:#21131b;--red:#a52e48;--rose:#e7a9b8;--gold:#c9a56a;--muted:#c3a7b0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#542536 0%,#21121b 42%,#10090e 82%);color:#f8e9ed;font-family:'Vazirmatn',Tahoma,sans-serif;display:grid;place-items:center;padding:18px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#e9b5c3 1px,transparent 1px);background-size:38px 38px}
+main{width:min(100%,570px);position:relative;z-index:1}
+.card{background:linear-gradient(145deg,rgba(49,27,39,.97),rgba(22,13,18,.985));border:1px solid rgba(201,165,106,.32);border-radius:26px;padding:clamp(22px,6vw,42px);box-shadow:0 24px 80px #0009;text-align:center;min-height:510px;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
+.eyebrow{color:var(--gold);letter-spacing:3px;font:500 11px Georgia,serif;direction:ltr}
+.ornament{color:var(--red);font-size:25px;margin:12px 0}
+h1{font:500 clamp(32px,8vw,48px) Georgia,serif;letter-spacing:3px;color:var(--rose);margin:8px 0}
+.subtitle{color:var(--muted);font-size:14px;font-weight:300;margin:8px 0 25px;line-height:2}
+.rule{width:75px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:15px auto 25px}
+h2{font-size:clamp(21px,5.8vw,28px);font-weight:500;line-height:1.9;margin:5px 0 12px}
+.desc{color:var(--muted);font-size:13px;line-height:2;margin:0 0 22px}
+.btn{font:500 15px 'Vazirmatn',sans-serif;border:1px solid transparent;border-radius:999px;padding:13px 22px;cursor:pointer;transition:.2s;min-width:190px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn:focus-visible,.envelope:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.primary{background:linear-gradient(135deg,#a52e48,#702036);color:white;box-shadow:0 8px 25px #8e263c55}
+.secondary{background:transparent;color:#e6cbd2;border-color:#80505e}
+.actions{display:flex;flex-direction:column;gap:12px;width:min(100%,290px);margin-top:12px}
+.progress-wrap{width:100%;margin:0 0 24px}
+.progress-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:9px}
+.progress{height:3px;background:#50313b;border-radius:10px;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .4s}
+.footer{color:#987b85;font:11px Georgia,serif;letter-spacing:2px;direction:ltr;margin-top:25px}
+.envelope{width:190px;height:130px;margin:22px auto 18px;position:relative;cursor:pointer;filter:drop-shadow(0 14px 18px #0008);transition:.25s}
+.envelope:hover{transform:translateY(-4px)}
+.env-back{position:absolute;inset:0;background:#7d2038;border-radius:8px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#b13a54,#711d34);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px}
+.flap{position:absolute;inset:0;background:#c14a62;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s;z-index:2}
+.seal{position:absolute;z-index:3;left:calc(50% - 17px);top:45px;width:34px;height:34px;border-radius:50%;background:#d8b477;color:#71233a;display:grid;place-items:center;font-size:18px}
+.envelope.open .flap{transform:rotateX(180deg)}
+.letter{background:#f4e7df;color:#4b2831;border-radius:12px;padding:24px 22px;text-align:right;line-height:2.2;box-shadow:0 12px 35px #0007;margin-top:22px;animation:appear .7s ease;width:100%}
+.letter h3{text-align:center;color:#8f2d47;font-size:22px;margin:0 0 15px}
+.letter p{margin:0 0 12px;font-size:14px}
+.signature{color:#8f2d47;text-align:left;font-weight:700;margin-top:18px}
+.hidden{display:none!important}
+.final-reveal{margin-top:18px;padding:18px;border:1px solid #c9a56a66;border-radius:14px;background:linear-gradient(135deg,#321a27,#1b1017);animation:appear .8s ease;line-height:2}
+.final-reveal h3{color:var(--gold);margin:0 0 8px;font-size:19px}
+.note-input{width:100%;border:1px solid #80505e;border-radius:14px;background:#160d12;color:#f8e9ed;padding:13px;font:14px 'Vazirmatn',sans-serif;resize:vertical;min-height:82px;outline:none}
+.note-input:focus{border-color:var(--gold)}
+.small-note{font-size:11px;color:#b99aa5;line-height:1.8;margin-top:9px}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:600px){.card{min-height:560px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="card" id="app" aria-live="polite">
+  <div class="eyebrow">A SMALL MYSTERY, JUST FOR YOU</div>
+  <div class="ornament">✦</div>
+  <h1>JUST BECAUSE</h1>
+  <p class="subtitle">امروز قراره یه چیز کوچولو رو کشف کنی...</p>
+  <div class="rule"></div>
+  <h2>فقط تا آخرش باهام بیا. ✨</h2>
+  <p class="desc">قول می‌دم لازم نیست جواب خاصی بلد باشی؛ فقط خودت باش.</p>
+  <button class="btn primary" id="start">شروع ماجرا ✨</button>
+  <div class="footer">SOMETHING IS WAITING</div>
+</section>
+</main>
+<script>
+const questions = [
+  {q:"به نظرت قشنگ‌ترین بخش یه روز معمولی چیه؟", hint:"همون چیزی رو بگو که واقعاً به ذهنت می‌رسه."},
+  {q:"اگه می‌تونستی همین الان یه جای آروم باشی، کجا رو انتخاب می‌کردی؟", hint:"لازم نیست جواب خاصی باشه؛ اولین چیزی که به ذهنت می‌رسه."},
+  {q:"فکر می‌کنی یه پیام ساده از یه آدم مهم، می‌تونه حال آدم رو عوض کنه؟", hint:"گاهی چیزهای کوچیک، معنی بزرگی دارن."},
+  {q:"اگه قرار باشه یه خاطره قشنگ رو بارها مرور کنی، چه جور خاطره‌ایه؟", hint:"هر جوابی بدی، همون جواب خوبیه."},
+  {q:"حاضری یه سورپرایز کوچولو رو تا آخرش دنبال کنی؟", hint:"فقط یک قدم دیگه مونده..."}
+];
+let index=0;
+const answers=[];
+const app=document.getElementById('app');
+function renderQuestion(){
+  const pct=Math.round((index/questions.length)*100);
+  const previous=answers[index]||"";
+  app.innerHTML=`
+    <div class="eyebrow">JUST BECAUSE</div><div class="ornament">✦</div>
+    <div class="progress-wrap"><div class="progress-top"><span>مرحله ${index+1} از ${questions.length}</span><span>${pct}٪</span></div><div class="progress"><div class="bar" style="width:${pct}%"></div></div></div>
+    <h2>${questions[index].q}</h2>
+    <p class="desc">${questions[index].hint}</p>
+    <textarea class="note-input" id="answer" placeholder="اینجا بنویس... (اختیاری)" aria-label="پاسخ شما">${escapeHtml(previous)}</textarea>
+    <div class="actions">
+      <button class="btn primary" id="next">${index===questions.length-1?"ببینیم آخرش چی می‌شه...":"ادامه ✨"}</button>
+      ${index>0?'<button class="btn secondary" id="back">برگشت به مرحله قبل</button>':''}
+    </div>
+    <div class="footer">ONE LITTLE STEP AT A TIME</div>`;
+  document.getElementById('next').onclick=()=>{answers[index]=document.getElementById('answer').value.trim();index++;if(index<questions.length)renderQuestion();else renderEnvelope();};
+  const back=document.getElementById('back');
+  if(back)back.onclick=()=>{answers[index]=document.getElementById('answer').value.trim();index--;renderQuestion();};
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderEnvelope(){
+  app.innerHTML=`
+    <div class="eyebrow">A NOTE FOR YOU</div><div class="ornament">✦</div>
+    <h1>JUST BECAUSE</h1>
+    <p class="subtitle">خب... رسیدیم به آخر ماجرا.</p>
+    <div class="rule"></div><h2>یه چیزی اینجاست که باید خودت کشفش کنی.</h2>
+    <p class="desc">برای باز کردنش، روی پاکت بزن.</p>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="باز کردن پاکت نامه">
+      <div class="env-back"></div><div class="flap"></div><div class="env-front"></div><div class="seal">♥</div>
+    </div>
+    <div id="letter" class="letter hidden">
+      <h3>برای تو... ❤️</h3>
+      <p>نمی‌دونم وقتی این صفحه رو باز کردی چه فکری کردی، ولی احتمالاً فکر نمی‌کردی آخرش به اینجا برسی...</p>
+      <p>راستش، شاید همیشه نتونسته باشم اون‌طور که باید بگم، اما بودنت برای من فقط یه اتفاق معمولی نیست. حرف زدن باهات، شنیدن از روزت و حتی لحظه‌های ساده‌ای که با هم می‌گذرونیم، برام ارزش خاصی دارن.</p>
+      <p><strong>یه اعتراف کوچولو:</strong> گاهی یه پیام ساده از تو می‌تونه روزم رو قشنگ‌تر کنه. شاید خودت متوجه نباشی، اما حضورت برای من معنی‌دار و دوست‌داشتنیه.</p>
+      <p>این همه سؤال و مرحله فقط بهونه‌ای بود برای گفتن یه حرف ساده: لازم نیست همیشه مناسبت خاصی وجود داشته باشه تا بهت یادآوری کنم چقدر برام مهمی.</p>
+      <p><strong>تو خودت یکی از قشنگ‌ترین اتفاق‌های روزهای منی. ❤️</strong></p>
+      <div class="signature">با مهر، از طرف کسی که به فکرت بوده... ❤️</div>
+      <button class="btn primary" id="lastReveal" style="width:100%;margin-top:22px">هنوز یه چیز دیگه مونده... ✨</button>
+      <div id="finalMessage" class="final-reveal hidden">
+        <h3>و این، حرف آخرمه...</h3>
+        <p>نمی‌خوام این سورپرایز فقط چند دقیقه خوشحالت کنه؛ امیدوارم هر وقت یادت افتاد، بدونی یه نفر همین‌قدر ساده و بی‌مناسبت خواسته بهت بگه: «خوشحالم که هستی.»</p>
+        <p style="color:#e7a9b8;font-weight:600;margin-bottom:0">همین. فقط خواستم بدونی بودنت قشنگه. ❤️</p>
+      </div>
+    </div>
+    <div class="footer">THE END — JUST BECAUSE</div>`;
+  const env=document.getElementById('envelope'),letter=document.getElementById('letter');
+  let opened=false;
+  function openLetter(){
+    if(opened)return;
+    opened=true;env.classList.add('open');
+    setTimeout(()=>{letter.classList.remove('hidden');letter.scrollIntoView({behavior:'smooth',block:'nearest'});},450);
+  }
+  env.onclick=openLetter;
+  env.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}};
+  document.getElementById('lastReveal').onclick=()=>{
+    const reveal=document.getElementById('finalMessage');
+    reveal.classList.remove('hidden');
+    document.getElementById('lastReveal').classList.add('hidden');
+    reveal.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+}
+document.getElementById('start').onclick=()=>{index=0;renderQuestion();};
+</script>
+</body>
+</html>
